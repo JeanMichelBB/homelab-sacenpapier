@@ -108,7 +108,7 @@ async def _fetch_all() -> list:
                       "Main server — media, k3s control plane, gpu-proxy"),
         _glances_node("tspi", settings.glances_tspi_url,
                       "Monitoring — Prometheus, Grafana"),
-        _glances_node("tswindows11", settings.glances_win_url, "Gaming PC — Ollama RTX 5070"),
+        _glances_node("tswindows11", settings.glances_win_url, "Gaming PC — llama.cpp RTX 5080"),
         _truenas_node(),
         _prometheus_node("oci-node-1", "k3s worker (OCI free tier)", f"{ip_o1}:9100"),
         _prometheus_node("oci-node-2", "k3s worker (OCI free tier)", f"{ip_o2}:9100"),
