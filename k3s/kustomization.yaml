@@ -18,5 +18,5 @@ resources:
 
 images:
   - name: jeanmichelbb/homelab-be
-    newTag: 632c0e2d7854e0e65c36e4250a9f5ab6c9122989
+    newTag: bf07d9508448e7969bcc635ae8b1390e612c5638
     newName: jeanmichelbb/homelab-be
