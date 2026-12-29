@@ -18,6 +18,7 @@ spec:
       containers:
         - name: backend
           image: jeanmichelbb/homelab-be:latest
+          imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 8000
           env:
