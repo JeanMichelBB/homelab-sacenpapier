@@ -1,4 +1,4 @@
-# Default-deny ingress for the homelab-dashboard namespace (backend, frontend, redis).
+# Default-deny ingress for the homelab-dashboard namespace (backend, redis).
 # Egress is intentionally left open -- this backend reaches many external Tailscale IPs
 # (Glances, TrueNAS, Prometheus, the k3s API, tspi for tracing), and restricting egress would
 # mean allow-listing all of those individually. Same rationale as shared-mysql's policy for the
@@ -12,29 +12,6 @@ spec:
   podSelector: {}
   policyTypes:
     - Ingress
----
-apiVersion: networking.k8s.io/v1
-kind: NetworkPolicy
-metadata:
-  name: allow-traefik-to-homelab-frontend
-  namespace: homelab-dashboard
-spec:
-  podSelector:
-    matchLabels:
-      app: homelab-frontend
-  policyTypes:
-    - Ingress
-  ingress:
-    - from:
-        - namespaceSelector:
-            matchLabels:
-              kubernetes.io/metadata.name: kube-system
-          podSelector:
-            matchLabels:
-              app.kubernetes.io/name: traefik
-      ports:
-        - protocol: TCP
-          port: 80
 ---
 # /metrics shares the API port (8000) with the main app, and Prometheus's NodePort scrape
 # needs to reach it. Tried scoping ingress to Traefik + the node flannel-gateway IPs the SNAT'd

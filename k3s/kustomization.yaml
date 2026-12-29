@@ -12,15 +12,11 @@ resources:
   - image-updater-cr.yaml
   - doppler-secret.yaml
   - backend-deployment.yaml
-  - frontend-deployment.yaml
   - redis-deployment.yaml
   - ingress.yaml
   - networkpolicy.yaml
 
 images:
-  - name: jeanmichelbb/homelab-fe
-    newTag: 632c0e2d7854e0e65c36e4250a9f5ab6c9122989
-    newName: jeanmichelbb/homelab-fe
   - name: jeanmichelbb/homelab-be
     newTag: 632c0e2d7854e0e65c36e4250a9f5ab6c9122989
     newName: jeanmichelbb/homelab-be

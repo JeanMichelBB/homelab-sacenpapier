@@ -7,16 +7,6 @@ metadata:
     traefik.ingress.kubernetes.io/router.entrypoints: web,websecure
 spec:
   rules:
-    - host: homelab.sacenpapier.org
-      http:
-        paths:
-          - path: /
-            pathType: Prefix
-            backend:
-              service:
-                name: homelab-frontend
-                port:
-                  number: 80
     - host: homelabapi.sacenpapier.org
       http:
         paths:

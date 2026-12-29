@@ -29,9 +29,9 @@ def _update_device_metrics(results: list) -> None:
         device_online.labels(device=device["name"]).set(1 if device["online"] else 0)
 
 
-async def _glances_node(name: str, url: str, role: str, tailscale_ip: str) -> dict:
+async def _glances_node(name: str, url: str, role: str) -> dict:
     base = {
-        "name": name, "role": role, "tailscale_ip": tailscale_ip,
+        "name": name, "role": role,
         "online": False, "cpu_percent": None, "ram_percent": None, "uptime_seconds": None,
     }
     try:
@@ -54,9 +54,9 @@ async def _glances_node(name: str, url: str, role: str, tailscale_ip: str) -> di
     return base
 
 
-async def _prometheus_node(name: str, role: str, tailscale_ip: str, instance: str) -> dict:
+async def _prometheus_node(name: str, role: str, instance: str) -> dict:
     base = {
-        "name": name, "role": role, "tailscale_ip": tailscale_ip,
+        "name": name, "role": role,
         "online": False, "cpu_percent": None, "ram_percent": None, "uptime_seconds": None,
     }
     try:
@@ -87,7 +87,6 @@ async def _truenas_node() -> dict:
     ip = settings.tailscale_ip_truenas
     base = {
         "name": "tstruenas", "role": "NAS — TrueNAS Scale, ZFS mirror",
-        "tailscale_ip": ip,
         "online": False, "cpu_percent": None, "ram_percent": None, "uptime_seconds": None,
     }
     try:
@@ -101,21 +100,18 @@ async def _truenas_node() -> dict:
 
 
 async def _fetch_all() -> list:
-    ip_e = settings.tailscale_ip_elitedesk
-    ip_pi = settings.tailscale_ip_tspi
-    ip_win = settings.tailscale_ip_windows
     ip_o1 = settings.tailscale_ip_oci1
     ip_o2 = settings.tailscale_ip_oci2
 
     return await asyncio.gather(
         _glances_node("tselitedesk", settings.glances_elitedesk_url,
-                      "Main server — media, k3s control plane, gpu-proxy", ip_e),
+                      "Main server — media, k3s control plane, gpu-proxy"),
         _glances_node("tspi", settings.glances_tspi_url,
-                      "Monitoring — Prometheus, Grafana", ip_pi),
-        _glances_node("tswindows11", settings.glances_win_url, "Gaming PC — Ollama RTX 5070", ip_win),
+                      "Monitoring — Prometheus, Grafana"),
+        _glances_node("tswindows11", settings.glances_win_url, "Gaming PC — Ollama RTX 5070"),
         _truenas_node(),
-        _prometheus_node("oci-node-1", "k3s worker (OCI free tier)", ip_o1, f"{ip_o1}:9100"),
-        _prometheus_node("oci-node-2", "k3s worker (OCI free tier)", ip_o2, f"{ip_o2}:9100"),
+        _prometheus_node("oci-node-1", "k3s worker (OCI free tier)", f"{ip_o1}:9100"),
+        _prometheus_node("oci-node-2", "k3s worker (OCI free tier)", f"{ip_o2}:9100"),
     )
 
 
