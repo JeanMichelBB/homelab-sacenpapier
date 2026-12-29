@@ -7,14 +7,6 @@ spec:
   applicationRefs:
     - namePattern: homelab-sacenpapier
       images:
-        - alias: frontend
-          imageName: jeanmichelbb/homelab-fe
-          commonUpdateSettings:
-            updateStrategy: newest-build
-            allowTags: "regexp:^[0-9a-f]{40}$"
-          manifestTargets:
-            kustomize:
-              name: jeanmichelbb/homelab-fe
         - alias: backend
           imageName: jeanmichelbb/homelab-be
           commonUpdateSettings:

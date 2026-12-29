@@ -1,8 +1,6 @@
 .env
 k3s/backend-secret.yaml
 k3s/backend-configmap.yaml
-frontend/node_modules/
-frontend/dist/
 backend/__pycache__/
 backend/**/__pycache__/
 backend/.venv/
@@ -11,5 +9,4 @@ backend/venv/
 .claude/
 .vscode/
 .agents/
-frontend/vite.config.ts.timestamp-*.mjs
 skills-lock.json
